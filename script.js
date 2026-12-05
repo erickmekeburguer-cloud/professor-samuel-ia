@@ -9,12 +9,11 @@ const form = document.getElementById("chatForm");
 const input = document.getElementById("userMessage");
 const sendButton = document.getElementById("sendButton");
 
-const pageTitle = document.getElementById("pageTitle");
 const homePage = document.getElementById("homePage");
 const chatPage = document.getElementById("chatPage");
 const otherPage = document.getElementById("otherPage");
 
-function updateActiveMenu(page) {
+function updateMenu(page) {
   document.querySelectorAll(".menu-item").forEach(button => {
     button.classList.toggle("active", button.dataset.page === page);
   });
@@ -27,19 +26,18 @@ function showPage(page) {
 
   if (page === "home") {
     homePage.classList.remove("hidden");
-    pageTitle.textContent = "Visão geral";
-    updateActiveMenu("home");
+    document.getElementById("pageTitle").textContent = "Início";
+    updateMenu("home");
     return;
   }
 
   if (page === "programacao" || page === "idiomas") {
     chatPage.classList.remove("hidden");
-    pageTitle.textContent = page === "programacao" ? "Programação" : "Idiomas";
-    updateActiveMenu(page);
+    document.getElementById("pageTitle").textContent =
+      page === "programacao" ? "Programação" : "Idiomas";
+    updateMenu(page);
     return;
   }
-
-  otherPage.classList.remove("hidden");
 
   const pages = {
     avaliacao: [
@@ -60,44 +58,43 @@ function showPage(page) {
 
   document.getElementById("otherTitle").textContent = data[0];
   document.getElementById("otherDescription").textContent = data[1];
-  pageTitle.textContent = data[0];
+  document.getElementById("pageTitle").textContent = data[0];
 
-  updateActiveMenu(page);
+  otherPage.classList.remove("hidden");
+  updateMenu(page);
 }
 
 function openProfessor(type) {
   currentProfessor = type;
   history = [];
 
-  const isProgramming = type === "programacao";
+  const programming = type === "programacao";
 
   document.getElementById("teacherName").textContent =
-    isProgramming ? "Crânio · Programação" : "Crânio · Idiomas";
+    programming ? "Crânio · Programação" : "Crânio · Idiomas";
 
   document.getElementById("teacherDescription").textContent =
-    isProgramming
+    programming
       ? "Vamos aprender programação com calma, passo a passo."
-      : "Vamos aprender novos idiomas com exemplos e pronúncia.";
+      : "Vamos aprender idiomas com frases, pronúncia e tradução.";
 
   document.getElementById("subject").placeholder =
-    isProgramming
+    programming
       ? "Ex.: Python, HTML, JavaScript..."
       : "Ex.: Inglês, Espanhol, Francês...";
 
   document.getElementById("subject").value = "";
   document.getElementById("level").value = "iniciante";
-
   messages.innerHTML = "";
 
   addMessage(
     "assistant",
-    isProgramming
-      ? "Olá! Eu sou o Crânio, professor de programação da Samuel Tech IA. 👨‍💻\n\nVamos aprender com tranquilidade. Posso ensinar desde o absoluto zero, explicar os códigos linha por linha e passar exercícios para você praticar.\n\nQual assunto vamos estudar primeiro?"
-      : "Olá! Eu sou o Crânio, professor de idiomas da Samuel Tech IA. 🌎\n\nVamos aprender uma frase de cada vez! Vou apresentar a frase em outro idioma, a pronúncia aproximada e o significado em português.\n\nQual idioma você quer aprender?"
+    programming
+      ? "Olá! Eu sou o Crânio, professor de programação da Samuel Tech IA! 🧠💻\n\nVamos aprender juntos, sem pressa. Vou explicar os conceitos com exemplos, mostrar os códigos linha por linha e preparar exercícios para você praticar.\n\nO que vamos estudar hoje?"
+      : "Olá! Eu sou o Crânio, professor de idiomas da Samuel Tech IA! 🌎\n\nVamos aprender uma frase de cada vez. Vou apresentar a frase, a pronúncia aproximada e o significado em português.\n\nQual idioma você gostaria de aprender?"
   );
 
   showPage(type);
-
   document.getElementById("sidebar").classList.remove("open");
   input.focus();
 }
@@ -109,7 +106,7 @@ function addMessage(role, text) {
   if (role === "assistant") {
     const avatar = document.createElement("img");
     avatar.className = "message-avatar";
-    avatar.src = "assets/cranio.webp";
+    avatar.src = "https://i.postimg.cc/yxPcxTCp/b6dbfd49-c696-45f2-a548-9a210be4a4a7.jpg";
     avatar.alt = "Crânio";
     message.appendChild(avatar);
   }
@@ -161,7 +158,7 @@ async function sendMessage(text) {
 
   const loading = addMessage(
     "assistant",
-    "O Crânio está preparando sua explicação... 🧠"
+    "🧠 O Crânio está preparando sua explicação..."
   );
 
   sendButton.disabled = true;
@@ -190,9 +187,7 @@ async function sendMessage(text) {
     const data = await response.json();
 
     if (!response.ok || !data.sucesso) {
-      throw new Error(
-        data.erro || "Não foi possível consultar o Crânio."
-      );
+      throw new Error(data.erro || "Erro ao consultar o Crânio.");
     }
 
     loading.textContent = data.resposta;
@@ -204,13 +199,12 @@ async function sendMessage(text) {
 
   } catch (error) {
     loading.textContent =
-      "Não consegui consultar o professor agora.\n\n" +
+      "Não consegui consultar o professor neste momento.\n\n" +
       error.message +
-      "\n\nTente novamente em alguns instantes.";
+      "\nTente novamente em alguns instantes.";
 
     history.pop();
-
-    console.error("Erro ao conversar com o Crânio:", error);
+    console.error("Erro Crânio IA:", error);
 
   } finally {
     sendButton.disabled = false;
@@ -224,7 +218,6 @@ form.addEventListener("submit", async event => {
   await sendMessage(input.value);
 });
 
-// Enter envia a mensagem. Shift + Enter cria uma nova linha.
 input.addEventListener("keydown", event => {
   if (event.key === "Enter" && !event.shiftKey) {
     event.preventDefault();
@@ -232,7 +225,6 @@ input.addEventListener("keydown", event => {
   }
 });
 
-// Navegação lateral.
 document.querySelectorAll(".menu-item").forEach(button => {
   button.addEventListener("click", () => {
     const page = button.dataset.page;
@@ -247,56 +239,53 @@ document.querySelectorAll(".menu-item").forEach(button => {
   });
 });
 
-// Clique na marca retorna ao início.
-document.querySelector(".brand").addEventListener("click", event => {
+document.getElementById("brandHome").addEventListener("click", event => {
   event.preventDefault();
   showPage("home");
-  document.getElementById("sidebar").classList.remove("open");
 });
 
-// Botões de sugestões.
+document.getElementById("mobileMenu").addEventListener("click", () => {
+  document.getElementById("sidebar").classList.toggle("open");
+});
+
 document.querySelectorAll(".suggestions button").forEach(button => {
   button.addEventListener("click", () => {
     sendMessage(button.dataset.prompt);
   });
 });
 
-// Nova conversa.
 document.getElementById("newChat").addEventListener("click", () => {
   history = [];
   messages.innerHTML = "";
 
   addMessage(
     "assistant",
-    "Nova conversa iniciada! 😊\n\nSou o Crânio, seu professor da Samuel Tech IA. O que vamos aprender agora?"
+    "Nova conversa iniciada! 🚀\n\nSou o Crânio, seu professor da Samuel Tech IA. O que vamos aprender agora?"
   );
 });
 
-// Menu para celular.
-document.getElementById("mobileMenu").addEventListener("click", () => {
-  document.getElementById("sidebar").classList.toggle("open");
-});
-
-// Verifica se a API está respondendo.
 async function checkAPI() {
   const status = document.getElementById("apiStatus");
 
   try {
     const response = await fetch(API_URL + "/health");
-    if (!response.ok) throw new Error("API indisponível");
+
+    if (!response.ok) {
+      throw new Error("API indisponível");
+    }
 
     const data = await response.json();
 
     status.innerHTML = "<i></i> API conectada";
     status.classList.remove("offline");
 
-    console.log("Crânio conectado à API:", data);
+    console.log("Crânio IA conectado:", data);
 
   } catch (error) {
     status.innerHTML = "<i></i> API indisponível";
     status.classList.add("offline");
 
-    console.error("Erro de conexão com a API:", error);
+    console.error("Erro de conexão:", error);
   }
 }
 
