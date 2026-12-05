@@ -5,9 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#07130f">
-  <meta name="description" content="Professor Crânio: programação e idiomas com a Samuel Tech IA.">
-  <title>Professor Crânio | Samuel Tech IA</title>
-
+  <title>Crânio | Samuel Tech IA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -17,7 +15,7 @@
 <div class="app-shell">
 
   <aside class="sidebar" id="sidebar">
-    <a class="brand" href="#" data-page="home" aria-label="Samuel Tech IA - Início">
+    <a class="brand" href="#" data-page="home">
       <img src="assets/logo-samuel.webp" alt="Samuel Tech IA" class="brand-image">
       <span class="brand-copy">
         <strong>SAMUEL TECH <em>IA</em></strong>
@@ -26,26 +24,24 @@
     </a>
 
     <div class="sidebar-caption">CENTRAL DE APRENDIZADO</div>
-
-    <nav class="nav-menu" aria-label="Navegação principal">
+    <nav class="nav-menu">
       <button class="menu-item active" data-page="home"><span class="nav-icon">⌂</span> Visão geral</button>
-      <button class="menu-item" data-page="programacao"><span class="nav-icon">⌘</span> Programação <span class="nav-mark green"></span></button>
-      <button class="menu-item" data-page="idiomas"><span class="nav-icon">文</span> Idiomas <span class="nav-mark purple"></span></button>
+      <button class="menu-item" data-page="programacao"><span class="nav-icon">⌘</span> Programação</button>
+      <button class="menu-item" data-page="idiomas"><span class="nav-icon">文</span> Idiomas</button>
       <button class="menu-item" data-page="avaliacao"><span class="nav-icon">▤</span> Exercícios e avaliações</button>
     </nav>
 
     <div class="sidebar-caption account-caption">SUA JORNADA</div>
-
     <nav class="nav-menu">
       <button class="menu-item" data-page="progresso"><span class="nav-icon">◈</span> Meu progresso</button>
       <button class="menu-item" data-page="aulas"><span class="nav-icon">▣</span> Minhas aulas</button>
     </nav>
 
     <div class="sidebar-teacher">
-      <img src="assets/cranio.webp" alt="Crânio, professor da Samuel Tech IA">
+      <img src="assets/cranio.webp" alt="Crânio">
       <div>
         <strong>Crânio</strong>
-        <small>Seu professor particular</small>
+        <small>Professor Samuel Tech IA</small>
         <span><i></i> Disponível para ensinar</span>
       </div>
     </div>
@@ -57,7 +53,6 @@
   </aside>
 
   <main class="main-area">
-
     <header class="topbar">
       <div class="topbar-left">
         <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">☰</button>
@@ -66,34 +61,19 @@
           <h1 id="pageTitle">Visão geral</h1>
         </div>
       </div>
-
       <div class="topbar-right">
         <span class="api-status" id="apiStatus"><i></i> Verificando conexão</span>
-        <div class="top-avatar">
-          <img src="assets/cranio.webp" alt="Crânio">
-        </div>
+        <div class="top-avatar"><img src="assets/cranio.webp" alt="Crânio"></div>
       </div>
     </header>
 
     <section id="homePage" class="page home-page">
-
       <section class="hero">
-        <div class="hero-glow"></div>
-
         <div class="hero-copy">
           <span class="eyebrow"><i></i> INTELIGÊNCIA ARTIFICIAL EDUCACIONAL</span>
-
           <h2>Conhecimento que<br><span>abre novos caminhos.</span></h2>
-
-          <p>
-            Aprenda programação e idiomas com calma, prática e orientação individual.
-            O Crânio acompanha você em cada etapa.
-          </p>
-
-          <button class="primary-btn" onclick="openProfessor('programacao')">
-            Começar a aprender <b>↗</b>
-          </button>
-
+          <p>Aprenda programação e idiomas com calma, prática e orientação individual. O Crânio acompanha você em cada etapa.</p>
+          <button class="primary-btn" onclick="openProfessor('programacao')">Começar a aprender <b>↗</b></button>
           <div class="hero-points">
             <span>✓ Do zero ao avançado</span>
             <span>✓ No seu ritmo</span>
@@ -104,17 +84,12 @@
           <div class="portrait-frame">
             <img src="assets/cranio.webp" alt="Crânio, professor da Samuel Tech IA">
           </div>
-
           <div class="portrait-tag">
             <span class="live-dot"></span>
             <div><strong>Crânio</strong><small>Professor online</small></div>
           </div>
-
           <div class="floating-code">&lt;/&gt; <small>APRENDA FAZENDO</small></div>
         </div>
-
-        <div class="hero-orbit orbit-one"></div>
-        <div class="hero-orbit orbit-two"></div>
       </section>
 
       <div class="section-heading">
@@ -126,28 +101,15 @@
       </div>
 
       <div class="course-grid">
-
         <article class="course-card programming-card">
           <div class="course-top">
             <div class="course-icon">⌘</div>
             <span class="course-label">TRILHA 01 · TECNOLOGIA</span>
           </div>
-
           <h3>Programação</h3>
-          <p>
-            Construa sua base com lógica, linguagens, desenvolvimento web,
-            APIs e projetos reais.
-          </p>
-
-          <div class="tag-row">
-            <span>Python</span>
-            <span>HTML & CSS</span>
-            <span>JavaScript</span>
-          </div>
-
-          <button onclick="openProfessor('programacao')">
-            Estudar programação <b>→</b>
-          </button>
+          <p>Aprenda lógica, linguagens, desenvolvimento web, APIs e projetos reais.</p>
+          <div class="tag-row"><span>Python</span><span>HTML & CSS</span><span>JavaScript</span></div>
+          <button onclick="openProfessor('programacao')">Estudar programação <b>→</b></button>
         </article>
 
         <article class="course-card languages-card">
@@ -155,129 +117,71 @@
             <div class="course-icon">文</div>
             <span class="course-label">TRILHA 02 · COMUNICAÇÃO</span>
           </div>
-
           <h3>Idiomas</h3>
-          <p>
-            Aprenda frases, pronúncia aproximada, significado,
-            gramática e conversação passo a passo.
-          </p>
-
-          <div class="tag-row">
-            <span>Inglês</span>
-            <span>Espanhol</span>
-            <span>Francês</span>
-          </div>
-
-          <button onclick="openProfessor('idiomas')">
-            Estudar idiomas <b>→</b>
-          </button>
+          <p>Aprenda frases, pronúncia aproximada, significado, gramática e conversação passo a passo.</p>
+          <div class="tag-row"><span>Inglês</span><span>Espanhol</span><span>Francês</span></div>
+          <button onclick="openProfessor('idiomas')">Estudar idiomas <b>→</b></button>
         </article>
-
       </div>
 
       <section class="mentor-strip">
-        <div class="mentor-mini">
-          <img src="assets/cranio.webp" alt="Crânio">
-        </div>
-
+        <div class="mentor-mini"><img src="assets/cranio.webp" alt="Crânio"></div>
         <div class="mentor-text">
           <span class="eyebrow">SEU MENTOR DE APRENDIZADO</span>
           <h3>Uma dúvida de cada vez. Uma conquista de cada vez.</h3>
-          <p>
-            O Crânio explica com tranquilidade, apresenta exemplos
-            e propõe exercícios para você praticar.
-          </p>
+          <p>O Crânio explica com tranquilidade, apresenta exemplos e propõe exercícios para você praticar.</p>
         </div>
-
-        <button class="outline-btn" onclick="openProfessor('programacao')">
-          Conversar com Crânio <b>↗</b>
-        </button>
+        <button class="outline-btn" onclick="openProfessor('programacao')">Conversar com Crânio <b>↗</b></button>
       </section>
-
     </section>
 
     <section id="chatPage" class="page chat-page hidden">
-
       <div class="chat-intro">
-        <div class="teacher-profile">
-          <img src="assets/cranio.webp" alt="Crânio">
-        </div>
-
+        <div class="teacher-profile"><img src="assets/cranio.webp" alt="Crânio"></div>
         <div class="teacher-info">
           <span class="eyebrow">PROFESSOR SAMUEL TECH IA</span>
           <h2 id="teacherName">Crânio · Programação</h2>
           <p id="teacherDescription">Vamos aprender com calma, passo a passo.</p>
         </div>
-
         <span class="teacher-online"><i></i> ONLINE</span>
       </div>
 
       <div class="chat-toolbar">
-        <label>
-          Nível
+        <label>Nível
           <select id="level">
             <option value="iniciante">Iniciante</option>
             <option value="intermediário">Intermediário</option>
             <option value="avançado">Avançado</option>
           </select>
         </label>
-
-        <label class="subject-label">
-          Assunto
+        <label class="subject-label">Assunto
           <input id="subject" type="text" placeholder="Ex.: Python, variáveis...">
         </label>
-
         <button id="newChat" class="new-chat-btn">＋ Nova conversa</button>
       </div>
 
       <div class="chat-panel">
-
         <div class="chat-messages" id="messages" aria-live="polite">
           <div class="message assistant">
             <img class="message-avatar" src="assets/cranio.webp" alt="Crânio">
-
             <div class="message-stack">
               <span class="message-author">CRÂNIO <i>PROFESSOR</i></span>
-
-              <div class="message-content">
-                Olá! Eu sou o Crânio, professor da Samuel Tech IA. 😊
-                Vamos aprender com tranquilidade, uma etapa de cada vez.
-                O que você gostaria de estudar?
-              </div>
+              <div class="message-content">Olá! Eu sou o Crânio, professor da Samuel Tech IA. 😊 Vamos aprender com tranquilidade, uma etapa de cada vez. O que você gostaria de estudar?</div>
             </div>
           </div>
         </div>
 
         <div class="suggestions" id="suggestions">
-          <button data-prompt="Quero começar do absoluto zero. Prepare minha primeira aula, com calma e um exemplo simples.">
-            Minha primeira aula
-          </button>
-
-          <button data-prompt="Crie um exercício simples sobre o assunto que estou estudando.">
-            Praticar com exercício
-          </button>
-
-          <button data-prompt="Explique novamente de uma maneira mais simples, passo a passo.">
-            Explicar de outro jeito
-          </button>
+          <button data-prompt="Quero começar do absoluto zero. Prepare minha primeira aula, com calma e um exemplo simples.">Minha primeira aula</button>
+          <button data-prompt="Crie um exercício simples sobre o assunto que estou estudando.">Praticar com exercício</button>
+          <button data-prompt="Explique novamente de uma maneira mais simples, passo a passo.">Explicar de outro jeito</button>
         </div>
 
         <form class="chat-input" id="chatForm">
-          <textarea
-            id="userMessage"
-            placeholder="Converse com o Crânio... (Enter para enviar)"
-            rows="1"
-            required
-          ></textarea>
-
+          <textarea id="userMessage" placeholder="Converse com o Crânio... (Enter para enviar)" rows="1" required></textarea>
           <button type="submit" id="sendButton" aria-label="Enviar mensagem">➤</button>
         </form>
-
-        <p class="disclaimer">
-          O Crânio é um professor virtual com inteligência artificial.
-          Revise informações importantes.
-        </p>
-
+        <p class="disclaimer">O Crânio é um professor virtual com inteligência artificial. Revise informações importantes.</p>
       </div>
     </section>
 
@@ -286,7 +190,6 @@
         <span class="eyebrow">SAMUEL TECH IA · SUA JORNADA</span>
         <h2 id="otherTitle">Meu progresso</h2>
         <p id="otherDescription">Acompanhe seu aprendizado.</p>
-
         <div class="coming-soon">
           <span>✦</span>
           <strong>Esta área está sendo preparada.</strong>
@@ -294,10 +197,8 @@
         </div>
       </div>
     </section>
-
   </main>
 </div>
-
 <script src="script.js"></script>
 </body>
 </html>
