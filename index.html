@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07111d">
+
+    <title>Professor Samuel IA</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <h2>Samuel Tech IA</h2>
+                <span>Professor Inteligente</span>
+            </div>
+        </div>
+
+        <div class="menu-label">APRENDIZADO</div>
+
+        <button class="menu-item active" data-page="home">
+            <span>⌂</span> Início
+        </button>
+
+        <button class="menu-item" data-page="programacao">
+            <span>⌘</span> Programação
+        </button>
+
+        <button class="menu-item" data-page="idiomas">
+            <span>文</span> Idiomas
+        </button>
+
+        <button class="menu-item" data-page="avaliacao">
+            <span>▤</span> Exercícios e avaliações
+        </button>
+
+        <div class="menu-label">MINHA CONTA</div>
+
+        <button class="menu-item" data-page="progresso">
+            <span>◈</span> Meu progresso
+        </button>
+
+        <button class="menu-item" data-page="aulas">
+            <span>▣</span> Minhas aulas
+        </button>
+
+        <div class="sidebar-bottom">
+            <div class="status">
+                <span class="status-dot"></span>
+                Professor IA disponível
+            </div>
+            <p>Samuel Tech IA © 2026</p>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <button class="mobile-menu" id="mobileMenu">☰</button>
+
+            <div>
+                <span class="breadcrumb">Samuel Tech IA / Educação</span>
+                <h3 id="pageTitle">Início</h3>
+            </div>
+
+            <div class="top-status">
+                <span class="status-dot"></span>
+                LLM Conectada
+            </div>
+        </header>
+
+        <section id="homePage" class="page">
+
+            <div class="welcome">
+                <span class="eyebrow">INTELIGÊNCIA ARTIFICIAL EDUCACIONAL</span>
+
+                <h1>Aprenda. Evolua.<br>
+                    <span>Transforme seu futuro.</span>
+                </h1>
+
+                <p>
+                    Seu professor particular de programação e idiomas,
+                    disponível para ensinar no seu ritmo.
+                </p>
+
+                <button class="primary-btn" onclick="openProfessor('programacao')">
+                    Começar a aprender →
+                </button>
+            </div>
+
+            <h2 class="section-title">Escolha seu professor</h2>
+
+            <div class="courses">
+
+                <div class="course-card programming">
+                    <div class="course-icon">⌘</div>
+                    <span class="course-tag">TECNOLOGIA</span>
+                    <h2>Programação</h2>
+                    <p>
+                        Aprenda lógica, linguagens, desenvolvimento
+                        web, APIs e muito mais.
+                    </p>
+                    <button onclick="openProfessor('programacao')">
+                        Estudar programação →
+                    </button>
+                </div>
+
+                <div class="course-card languages">
+                    <div class="course-icon">文</div>
+                    <span class="course-tag">IDIOMAS</span>
+                    <h2>Idiomas</h2>
+                    <p>
+                        Aprenda inglês, espanhol, francês,
+                        alemão, italiano e outros idiomas.
+                    </p>
+                    <button onclick="openProfessor('idiomas')">
+                        Estudar idiomas →
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="info-card">
+                <div>
+                    <span class="eyebrow">SEU PROFESSOR COM IA</span>
+                    <h2>Aprendizado personalizado</h2>
+                    <p>
+                        Faça perguntas, resolva exercícios e receba
+                        explicações adaptadas ao seu conhecimento.
+                    </p>
+                </div>
+                <div class="brain">✦</div>
+            </div>
+
+        </section>
+
+        <section id="chatPage" class="page hidden">
+
+            <div class="chat-heading">
+                <div class="teacher-avatar">✦</div>
+
+                <div>
+                    <h2 id="teacherName">Professor de Programação</h2>
+                    <p id="teacherDescription">
+                        Seu mentor particular de tecnologia.
+                    </p>
+                </div>
+
+                <span class="status-dot"></span>
+            </div>
+
+            <div class="chat-settings">
+
+                <select id="level">
+                    <option value="iniciante">Iniciante</option>
+                    <option value="intermediário">Intermediário</option>
+                    <option value="avançado">Avançado</option>
+                </select>
+
+                <input
+                    id="subject"
+                    type="text"
+                    placeholder="Assunto: Python, inglês..."
+                >
+
+                <button id="newChat">Nova conversa</button>
+
+            </div>
+
+            <div class="chat-messages" id="messages">
+
+                <div class="message assistant">
+                    <div class="message-avatar">✦</div>
+                    <div class="message-content">
+                        Olá! Sou seu Professor Samuel IA.
+
+                        Estou aqui para ajudar você a aprender.
+                        O que gostaria de estudar hoje?
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="suggestions" id="suggestions">
+                <button data-prompt="Quero começar do absoluto zero. Prepare minha primeira aula.">
+                    Primeira aula
+                </button>
+
+                <button data-prompt="Crie um exercício para testar meus conhecimentos.">
+                    Criar exercício
+                </button>
+
+                <button data-prompt="Explique esse assunto de maneira simples, com exemplos.">
+                    Explicar conteúdo
+                </button>
+            </div>
+
+            <form class="chat-input" id="chatForm">
+
+                <textarea
+                    id="userMessage"
+                    placeholder="Pergunte alguma coisa ao seu professor..."
+                    rows="1"
+                    required
+                ></textarea>
+
+                <button type="submit" id="sendButton">
+                    ➤
+                </button>
+
+            </form>
+
+            <p class="disclaimer">
+                Professor Samuel IA utiliza inteligência artificial.
+                Confira informações importantes antes de aplicá-las.
+            </p>
+
+        </section>
+
+        <section id="otherPage" class="page hidden">
+            <div class="welcome">
+                <span class="eyebrow">SAMUEL TECH IA</span>
+                <h1 id="otherTitle">Meu progresso</h1>
+                <p id="otherDescription">
+                    Acompanhe seu aprendizado.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
